@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation"
+    app:startDestination="@id/afegirCotxeFragment">
+
+    <fragment
+        android:id="@+id/afegirCotxeFragment"
+        android:name="com.ferran.approomcotxesitractors.afegirCotxe.AfegirCotxeFragment"
+        android:label="fragment_afegir_cotxe"
+        tools:layout="@layout/fragment_afegir_cotxe" >
+        <action
+            android:id="@+id/action_afegirCotxeFragment_to_llistatCotxesFragment"
+            app:destination="@id/llistatCotxesFragment" />
+        <action
+            android:id="@+id/action_afegirCotxeFragment_to_afegirTractorFragment"
+            app:destination="@id/afegirTractorFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/llistatCotxesFragment"
+        android:name="com.ferran.approomcotxesitractors.llistatCotxes.LlistatCotxesFragment"
+        android:label="fragment_llistat_cotxes"
+        tools:layout="@layout/fragment_llistat_cotxes" >
+        <action
+            android:id="@+id/action_llistatCotxesFragment_to_afegirCotxeFragment"
+            app:destination="@id/afegirCotxeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/afegirTractorFragment"
+        android:name="com.ferran.approomcotxesitractors.afegirTractor.AfegirTractorFragment"
+        android:label="AfegirTractorFragment" >
+        <action
+            android:id="@+id/action_afegirTractorFragment_to_afegirCotxeFragment"
+            app:destination="@id/afegirCotxeFragment" />
+        <action
+            android:id="@+id/action_afegirTractorFragment_to_llistatTractorsFragment"
+            app:destination="@id/llistatTractorsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/llistatTractorsFragment"
+        android:name="com.ferran.approomcotxesitractors.llistatTractors.LlistatTractorsFragment"
+        android:label="LlistatTractorsFragment" >
+        <action
+            android:id="@+id/action_llistatTractorsFragment_to_afegirTractorFragment"
+            app:destination="@id/afegirTractorFragment" />
+    </fragment>
+</navigation>
