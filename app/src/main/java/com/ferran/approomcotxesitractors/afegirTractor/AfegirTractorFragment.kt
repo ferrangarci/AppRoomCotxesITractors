@@ -47,7 +47,7 @@ class AfegirTractorFragment : Fragment() {
             }
         }
         binding.buttonGoToLlistarTractor.setOnClickListener {
-            findNavController().navigate(R.id.action_afegirTractorFragment_to_afegirCotxeFragment)
+            findNavController().navigate(R.id.action_afegirTractorFragment_to_llistatTractorsFragment)
         }
         binding.buttonCotxe.setOnClickListener {
             findNavController().navigate(R.id.action_afegirTractorFragment_to_afegirCotxeFragment)

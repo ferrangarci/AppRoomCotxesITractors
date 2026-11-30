@@ -6,13 +6,15 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [Cotxe::class],
+    entities = [Cotxe::class, Tractor::class],
     version = 1,
     exportSchema = false
 )
 abstract class dataBase : RoomDatabase(){
 
     abstract fun cotxeDao() : CotxeDAO
+    abstract fun tractorDao() : TractorDAO
+
     companion object {
 
         @Volatile
@@ -37,6 +39,7 @@ abstract class dataBase : RoomDatabase(){
                 dataBase::class.java,
                 "cotxes_database"
             )
+                .fallbackToDestructiveMigration()
                 .build()
         }
     }

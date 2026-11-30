@@ -3,6 +3,7 @@ package com.ferran.approomcotxesitractors
 import android.content.Context
 import androidx.lifecycle.LiveData
 import com.ferran.approomcotxesitractors.data.Cotxe
+import com.ferran.approomcotxesitractors.data.Tractor
 import com.ferran.approomcotxesitractors.data.dataBase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers.IO
@@ -25,9 +26,22 @@ class Repositori {
             }
         }
 
+        fun inserirTractor(context: Context, tractor: Tractor) {
+            repositori_database = initializeDB(context)
+
+            CoroutineScope(IO).launch {
+                repositori_database!!.tractorDao().afegirTractor(tractor)
+            }
+        }
+
         fun obtenirCotxes(context: Context): LiveData<List<Cotxe>> {
             repositori_database = initializeDB(context)
             return repositori_database!!.cotxeDao().obtenirCotxes()
+        }
+
+        fun obtenirTractor(context: Context): LiveData<List<Tractor>> {
+            repositori_database = initializeDB(context)
+            return repositori_database!!.tractorDao().obtenirTractor()
         }
     }
 }
