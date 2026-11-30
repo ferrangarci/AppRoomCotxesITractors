@@ -29,6 +29,7 @@ class TractorAdapter(private val mList: List<Tractor>) : RecyclerView.Adapter<Tr
         holder.textViewCombustibleTractor.text = tractor.combustible
         holder.textViewAnyTractor.text = tractor.any.toString()
         holder.textViewCavallsTractor.text = tractor.cavalls.toString()
+        holder.textViewHoraTractor.text = tractor.hora
     }
 
     // return the number of the items in the list
@@ -42,5 +43,6 @@ class TractorAdapter(private val mList: List<Tractor>) : RecyclerView.Adapter<Tr
         val textViewCavallsTractor: TextView = itemView.findViewById(R.id.textViewCavalls)
         val textViewAnyTractor: TextView = itemView.findViewById(R.id.textViewAny)
         val textViewCombustibleTractor: TextView = itemView.findViewById(R.id.textViewCombustible)
+        val textViewHoraTractor: TextView = itemView.findViewById(R.id.textViewHora)
     }
 }

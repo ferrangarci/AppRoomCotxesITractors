@@ -13,7 +13,9 @@ data class Cotxe(
     @ColumnInfo(name = "brand")
     var marca: String,
     @ColumnInfo(name = "hp")
-    var cavalls: Int
+    var cavalls: Int,
+    @ColumnInfo(name = "hora")
+    var hora: String
 ){
     @PrimaryKey(autoGenerate = true)
     var Id: Int? = null

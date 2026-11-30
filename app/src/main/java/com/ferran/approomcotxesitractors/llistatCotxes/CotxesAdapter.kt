@@ -29,6 +29,7 @@ class CotxesAdapter(private val mList: List<Cotxe>) : RecyclerView.Adapter<Cotxe
         holder.textViewCombustible.text = cotxe.combustible
         holder.textViewAny.text = cotxe.any.toString()
         holder.textViewCavalls.text = cotxe.cavalls.toString()
+        holder.textViewHora.text = cotxe.hora
     }
 
     // return the number of the items in the list
@@ -42,5 +43,6 @@ class CotxesAdapter(private val mList: List<Cotxe>) : RecyclerView.Adapter<Cotxe
         val textViewCavalls: TextView = itemView.findViewById(R.id.textViewCavalls)
         val textViewAny: TextView = itemView.findViewById(R.id.textViewAny)
         val textViewCombustible: TextView = itemView.findViewById(R.id.textViewCombustible)
+        val textViewHora: TextView = itemView.findViewById(R.id.textViewHora)
     }
 }
