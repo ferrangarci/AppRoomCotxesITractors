@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 
+
 @Dao
 interface CotxeDAO {
 
@@ -19,5 +20,9 @@ interface CotxeDAO {
     @Query("SELECT * FROM Car ORDER BY year DESC")
     fun obtenirCotxes(): LiveData<List<Cotxe>>
 
+
+    //insert all
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun insertAll(cotxe: List<Cotxe>)
 
 }
